@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DakaDaka — Modern Georgian Restaurant, Mayfair London</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --wine: #1f0a08;
+    --terracotta: #b04a20;
+    --amber: #c8902a;
+    --cream: #f4ead5;
+    --parchment: #ede0c4;
+    --gold: #d4a843;
+    --charcoal: #1a1512;
+    --smoke: #8a7a6a;
+    --white: #faf6f0;
+    --success: #3d8a4e;
+    --error: #b03030;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--wine);
+    color: var(--cream);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 22px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(31, 10, 8, 0.96);
+    backdrop-filter: blur(12px);
+    padding: 14px 48px;
+    border-bottom: 1px solid rgba(200,144,42,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; font-weight: 400;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--cream); text-decoration: none;
+    transition: color 0.3s; opacity: 0.85;
+  }
+  .nav-links a:hover { color: var(--gold); opacity: 1; }
+  .nav-cta {
+    background: var(--terracotta);
+    color: var(--white) !important;
+    padding: 10px 24px !important;
+    border-radius: 2px; opacity: 1 !important;
+    transition: background 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--amber) !important; }
+
+  /* HERO */
+  #hero {
+    height: 100vh; min-height: 700px;
+    position: relative;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1544025162-d76694265947?w=1920&q=80') center/cover no-repeat;
+    transform: scale(1.05);
+    animation: heroZoom 8s ease-out forwards;
+  }
+  @keyframes heroZoom { to { transform: scale(1); } }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg,rgba(31,10,8,0.1) 0%,rgba(31,10,8,0.4) 40%,rgba(31,10,8,0.88) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 80px 90px; max-width: 780px;
+    animation: heroFadeUp 1.2s ease-out 0.3s both;
+  }
+  @keyframes heroFadeUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .hero-eyebrow::before { content:''; display:block; width:40px; height:1px; background:var(--gold); }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 9vw, 8rem);
+    font-weight: 300; line-height: 0.9;
+    color: var(--white); margin-bottom: 28px;
+  }
+  .hero-title em { color: var(--gold); font-style: italic; }
+  .hero-sub {
+    font-size: 1.05rem; font-weight: 300;
+    color: rgba(244,234,213,0.8);
+    max-width: 420px; line-height: 1.7; margin-bottom: 44px;
+  }
+  .hero-actions { display: flex; gap: 18px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--terracotta); color: var(--white);
+    padding: 16px 38px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    border: none; cursor: pointer; text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--amber); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(244,234,213,0.5); color: var(--cream);
+    padding: 16px 38px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem; font-weight: 400;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    background: transparent; cursor: pointer; text-decoration: none;
+    transition: border-color 0.3s, color 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .hero-scroll {
+    position: absolute; bottom: 36px; right: 60px;
+    writing-mode: vertical-rl;
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: rgba(244,234,213,0.5);
+    display: flex; align-items: center; gap: 12px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .hero-scroll::after { content:''; width:1px; height:60px; background:linear-gradient(to bottom,rgba(244,234,213,0.5),transparent); }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  /* SECTIONS */
+  section { padding: 110px 80px; }
+  .section-label {
+    font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--terracotta); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after { content:''; flex:1; max-width:50px; height:1px; background:var(--terracotta); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    font-weight: 400; line-height: 1.1;
+    color: var(--white); margin-bottom: 32px;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+
+  /* TICKER */
+  .ticker { background: var(--terracotta); padding: 14px 0; overflow: hidden; white-space: nowrap; }
+  .ticker-inner { display: inline-flex; gap: 0; animation: ticker 28s linear infinite; }
+  .ticker-item {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--white); padding: 0 40px;
+    display: inline-flex; align-items: center; gap: 40px;
+  }
+  .ticker-item::after { content: '✦'; color: rgba(255,255,255,0.5); }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* STORY */
+  #story { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; background: var(--charcoal); }
+  .story-img-wrap { position: relative; }
+  .story-img-main { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; }
+  .story-img-accent { position:absolute; bottom:-36px; right:-36px; width:55%; aspect-ratio:1; object-fit:cover; border:6px solid var(--charcoal); }
+  .story-badge {
+    position:absolute; top:32px; left:-32px;
+    width:110px; height:110px; background:var(--terracotta); border-radius:50%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:'Cormorant Garamond',serif;
+  }
+  .story-badge strong { font-size:2rem; color:var(--white); line-height:1; }
+  .story-badge span { font-size:0.55rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.8); }
+  .story-text { padding: 40px 0; }
+  .story-body { font-size:1.05rem; font-weight:300; line-height:1.85; color:rgba(244,234,213,0.8); margin-bottom:24px; }
+  .story-stats { display:flex; gap:48px; margin-top:44px; padding-top:44px; border-top:1px solid rgba(200,144,42,0.2); }
+  .stat-num { font-family:'Cormorant Garamond',serif; font-size:3.2rem; font-weight:300; color:var(--gold); line-height:1; }
+  .stat-label { font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--smoke); margin-top:6px; }
+
+  /* MENU */
+  #menu { background: var(--wine); }
+  .menu-tabs {
+    display:flex; gap:0; flex-wrap:wrap;
+    border-bottom:1px solid rgba(200,144,42,0.2); margin-bottom:60px;
+  }
+  .menu-tab {
+    padding:14px 30px;
+    font-size:0.72rem; font-weight:400; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--smoke); background:none; border:none;
+    border-bottom:2px solid transparent; cursor:pointer; transition:all 0.3s; margin-bottom:-1px;
+  }
+  .menu-tab:hover { color:var(--cream); }
+  .menu-tab.active { color:var(--gold); border-bottom-color:var(--gold); }
+  .menu-panel { display:none; }
+  .menu-panel.active { display:block; animation:fadeIn 0.4s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+  .menu-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:2px; }
+  .menu-item {
+    padding:28px 32px; background:rgba(255,255,255,0.03); border:1px solid rgba(200,144,42,0.1);
+    transition:background 0.3s, border-color 0.3s;
+    display:flex; justify-content:space-between; align-items:flex-start; gap:20px;
+  }
+  .menu-item:hover { background:rgba(200,144,42,0.07); border-color:rgba(200,144,42,0.3); }
+  .menu-item-name { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:500; color:var(--white); margin-bottom:6px; }
+  .menu-item-desc { font-size:0.8rem; font-weight:300; color:var(--smoke); line-height:1.6; }
+  .menu-item-price { font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:var(--gold); white-space:nowrap; flex-shrink:0; padding-top:3px; }
+  .cocktail-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .cocktail-card {
+    background:rgba(255,255,255,0.04); border:1px solid rgba(200,144,42,0.15);
+    padding:36px 28px; text-align:center; transition:transform 0.3s, border-color 0.3s;
+  }
+  .cocktail-card:hover { transform:translateY(-4px); border-color:var(--gold); }
+  .cocktail-icon { font-size:2.4rem; margin-bottom:14px; }
+  .cocktail-name { font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--white); margin-bottom:6px; }
+  .cocktail-price { font-size:1rem; color:var(--gold); }
+
+  /* OFFERS */
+  #offers { background:var(--charcoal); position:relative; overflow:hidden; }
+  #offers::before {
+    content:'OFFERS'; position:absolute; font-family:'Cormorant Garamond',serif;
+    font-size:18vw; font-weight:700; color:rgba(200,144,42,0.04);
+    top:50%; left:50%; transform:translate(-50%,-50%); white-space:nowrap; pointer-events:none;
+  }
+  .offers-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; position:relative; z-index:1; }
+  .offer-card {
+    background:linear-gradient(135deg,rgba(176,74,32,0.15),rgba(200,144,42,0.08));
+    border:1px solid rgba(200,144,42,0.25); padding:44px 36px;
+    position:relative; overflow:hidden; transition:transform 0.3s, border-color 0.3s;
+  }
+  .offer-card:hover { transform:translateY(-5px); border-color:var(--gold); }
+  .offer-card::after {
+    content:''; position:absolute; top:-60px; right:-60px;
+    width:160px; height:160px;
+    background:radial-gradient(circle,rgba(200,144,42,0.12),transparent 70%);
+    border-radius:50%;
+  }
+  .offer-badge { display:inline-block; background:var(--terracotta); color:var(--white); font-size:0.6rem; letter-spacing:0.22em; text-transform:uppercase; padding:5px 14px; margin-bottom:20px; }
+  .offer-title { font-family:'Cormorant Garamond',serif; font-size:1.9rem; font-weight:500; color:var(--white); margin-bottom:14px; line-height:1.2; }
+  .offer-desc { font-size:0.88rem; font-weight:300; color:rgba(244,234,213,0.7); line-height:1.7; margin-bottom:28px; }
+  .offer-promo { display:flex; align-items:center; gap:14px; margin-bottom:24px; }
+  .promo-code {
+    font-family:'Jost',monospace; font-size:1rem; font-weight:600; letter-spacing:0.14em;
+    color:var(--gold); background:rgba(212,168,67,0.12); border:1px dashed rgba(212,168,67,0.5);
+    padding:9px 18px; cursor:pointer; transition:background 0.3s; position:relative;
+  }
+  .promo-code:hover { background:rgba(212,168,67,0.2); }
+  .promo-code::after {
+    content:attr(data-tip); position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%);
+    background:var(--amber); color:var(--white); font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase;
+    padding:5px 12px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity 0.3s;
+  }
+  .promo-code.copied::after { opacity:1; }
+  .promo-label { font-size:0.72rem; color:var(--smoke); letter-spacing:0.1em; }
+  .offer-validity { font-size:0.72rem; color:var(--smoke); font-style:italic; }
+
+  /* GALLERY */
+  #gallery { padding:0; }
+  .gallery-header { padding:110px 80px 60px; background:var(--wine); }
+  .gallery-grid { display:grid; grid-template-columns:2fr 1fr 1fr; grid-template-rows:300px 300px; gap:4px; }
+  .gallery-item { overflow:hidden; position:relative; }
+  .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform 0.7s ease; display:block; }
+  .gallery-item:hover img { transform:scale(1.07); }
+  .gallery-item.large { grid-row:span 2; }
+  .gallery-item .overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to top,rgba(31,10,8,0.7),transparent);
+    opacity:0; transition:opacity 0.4s;
+    display:flex; align-items:flex-end; padding:20px;
+  }
+  .gallery-item:hover .overlay { opacity:1; }
+  .gallery-item .overlay span { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-style:italic; color:var(--cream); }
+  .gallery-insta { background:var(--wine); text-align:center; padding:36px; font-size:0.8rem; color:var(--smoke); letter-spacing:0.15em; text-transform:uppercase; }
+  .gallery-insta a { color:var(--gold); text-decoration:none; }
+  .gallery-insta a:hover { text-decoration:underline; }
+
+  /* REVIEWS */
+  #reviews { background:var(--charcoal); text-align:center; }
+  .reviews-stars { color:var(--amber); font-size:1.3rem; letter-spacing:4px; margin-bottom:8px; }
+  .reviews-rating { font-family:'Cormorant Garamond',serif; font-size:5rem; font-weight:300; color:var(--gold); line-height:1; margin-bottom:6px; }
+  .reviews-count { font-size:0.78rem; color:var(--smoke); letter-spacing:0.2em; text-transform:uppercase; margin-bottom:70px; }
+  .reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; text-align:left; }
+  .review-card { background:rgba(255,255,255,0.04); border:1px solid rgba(200,144,42,0.1); padding:36px 32px; transition:border-color 0.3s; }
+  .review-card:hover { border-color:rgba(200,144,42,0.35); }
+  .review-quote { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:400; font-style:italic; color:var(--cream); line-height:1.7; margin-bottom:24px; }
+  .review-author { font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--smoke); }
+  .review-date { font-size:0.7rem; color:rgba(138,122,106,0.6); margin-top:4px; }
+  .review-stars { color:var(--amber); font-size:0.85rem; margin-bottom:16px; }
+
+  /* HOURS */
+  #hours { display:grid; grid-template-columns:1fr 1fr; gap:0; padding:0; }
+  .hours-left { background:var(--terracotta); padding:100px 80px; position:relative; overflow:hidden; }
+  .hours-left::before { content:''; position:absolute; top:-80px; right:-80px; width:300px; height:300px; background:rgba(255,255,255,0.06); border-radius:50%; }
+  .hours-title { font-family:'Cormorant Garamond',serif; font-size:3.2rem; font-weight:400; color:var(--white); margin-bottom:40px; }
+  .hours-table { width:100%; border-collapse:collapse; }
+  .hours-table tr { border-bottom:1px solid rgba(255,255,255,0.12); }
+  .hours-table tr:last-child { border-bottom:none; }
+  .hours-table td { padding:16px 0; font-size:0.9rem; font-weight:300; color:rgba(255,255,255,0.9); }
+  .hours-table td:last-child { text-align:right; }
+  .hours-table .today td { color:var(--white); font-weight:500; }
+  .hours-table .closed td { color:rgba(255,255,255,0.45); }
+  .hours-right { padding:100px 80px; background:var(--wine); display:flex; flex-direction:column; justify-content:center; }
+  .contact-item { display:flex; gap:20px; align-items:flex-start; margin-bottom:36px; padding-bottom:36px; border-bottom:1px solid rgba(200,144,42,0.15); }
+  .contact-item:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+  .contact-icon { font-size:1.4rem; margin-top:2px; flex-shrink:0; }
+  .contact-label { font-size:0.65rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--terracotta); margin-bottom:6px; }
+  .contact-value { font-size:1rem; color:var(--cream); font-weight:300; }
+  .contact-value a { color:var(--cream); text-decoration:none; }
+  .contact-value a:hover { color:var(--gold); }
+
+  /* PRIVATE */
+  #private { background:var(--wine); display:grid; grid-template-columns:1fr 1fr; gap:0; padding:0; min-height:560px; }
+  .private-img { width:100%; height:100%; min-height:480px; object-fit:cover; display:block; }
+  .private-content { padding:100px 80px; display:flex; flex-direction:column; justify-content:center; }
+  .private-body { font-size:1rem; font-weight:300; line-height:1.8; color:rgba(244,234,213,0.75); margin-bottom:36px; }
+  .features { list-style:none; margin-bottom:36px; }
+  .features li { padding:10px 0; border-bottom:1px solid rgba(200,144,42,0.12); font-size:0.88rem; font-weight:300; color:var(--cream); display:flex; align-items:center; gap:12px; }
+  .features li::before { content:'✦'; color:var(--gold); font-size:0.6rem; }
+
+  /* NEWSLETTER */
+  #newsletter { background:var(--terracotta); text-align:center; padding:90px 80px; position:relative; overflow:hidden; }
+  #newsletter::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,0.07),transparent 60%); }
+  .newsletter-title { font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:400; color:var(--white); margin-bottom:14px; }
+  .newsletter-sub { font-size:0.95rem; font-weight:300; color:rgba(255,255,255,0.75); margin-bottom:40px; }
+  .newsletter-form { display:flex; gap:0; max-width:480px; margin:0 auto; }
+  .newsletter-input {
+    flex:1; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3);
+    border-right:none; color:var(--white); padding:16px 22px;
+    font-family:'Jost',sans-serif; font-size:0.9rem; outline:none;
+  }
+  .newsletter-input::placeholder { color:rgba(255,255,255,0.55); }
+  .newsletter-btn {
+    background:var(--wine); border:1px solid var(--wine); color:var(--cream); padding:16px 28px;
+    font-family:'Jost',sans-serif; font-size:0.72rem; font-weight:500; letter-spacing:0.18em; text-transform:uppercase;
+    cursor:pointer; transition:background 0.3s; position:relative; min-width:130px;
+  }
+  .newsletter-btn:hover { background:var(--charcoal); }
+  .newsletter-msg { margin-top:16px; font-size:0.85rem; color:rgba(255,255,255,0.85); min-height:22px; position:relative; z-index:1; }
+
+  /* FOOTER */
+  footer { background:var(--charcoal); padding:80px 80px 40px; border-top:1px solid rgba(200,144,42,0.15); }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:60px; margin-bottom:60px; }
+  .footer-logo { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:600; color:var(--gold); margin-bottom:18px; }
+  .footer-tagline { font-size:0.85rem; font-weight:300; color:var(--smoke); line-height:1.7; max-width:240px; }
+  .footer-socials { display:flex; gap:16px; margin-top:28px; }
+  .social-link { width:38px; height:38px; border:1px solid rgba(200,144,42,0.25); display:flex; align-items:center; justify-content:center; color:var(--smoke); font-size:0.9rem; text-decoration:none; transition:border-color 0.3s, color 0.3s; }
+  .social-link:hover { border-color:var(--gold); color:var(--gold); }
+  .footer-col-title { font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--terracotta); margin-bottom:22px; }
+  .footer-links { list-style:none; }
+  .footer-links li { margin-bottom:12px; }
+  .footer-links a { font-size:0.88rem; font-weight:300; color:var(--smoke); text-decoration:none; transition:color 0.3s; }
+  .footer-links a:hover { color:var(--cream); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,0.07); padding-top:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .footer-copy { font-size:0.75rem; color:rgba(138,122,106,0.6); }
+  .footer-legal { display:flex; gap:24px; }
+  .footer-legal a { font-size:0.75rem; color:rgba(138,122,106,0.6); text-decoration:none; }
+  .footer-legal a:hover { color:var(--smoke); }
+
+  /* BOOKING MODAL */
+  .modal-overlay {
+    position:fixed; inset:0; z-index:2000;
+    background:rgba(10,5,4,0.88); backdrop-filter:blur(8px);
+    display:none; align-items:center; justify-content:center;
+  }
+  .modal-overlay.open { display:flex; }
+  .modal {
+    background:var(--charcoal); border:1px solid rgba(200,144,42,0.25);
+    padding:56px; max-width:560px; width:90%;
+    position:relative; animation:modalIn 0.4s ease;
+    max-height:90vh; overflow-y:auto;
+  }
+  @keyframes modalIn { from{opacity:0;transform:scale(0.95)} to{opacity:1;transform:scale(1)} }
+  .modal-close { position:absolute; top:20px; right:24px; background:none; border:none; color:var(--smoke); font-size:1.4rem; cursor:pointer; transition:color 0.3s; }
+  .modal-close:hover { color:var(--cream); }
+  .modal-title { font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:400; color:var(--white); margin-bottom:8px; }
+  .modal-sub { font-size:0.85rem; color:var(--smoke); margin-bottom:36px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .form-group { margin-bottom:18px; }
+  .form-label { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--terracotta); display:block; margin-bottom:8px; }
+  .form-input, .form-select {
+    width:100%; background:rgba(255,255,255,0.05);
+    border:1px solid rgba(200,144,42,0.2);
+    color:var(--cream); padding:13px 16px;
+    font-family:'Jost',sans-serif; font-size:0.9rem;
+    outline:none; transition:border-color 0.3s;
+    -webkit-appearance:none;
+  }
+  .form-input:focus, .form-select:focus { border-color:var(--gold); }
+  .form-input::placeholder { color:rgba(138,122,106,0.5); }
+  .form-select option { background:var(--charcoal); }
+  .form-submit {
+    width:100%; background:var(--terracotta); border:none;
+    color:var(--white); padding:18px;
+    font-family:'Jost',sans-serif; font-size:0.78rem;
+    font-weight:500; letter-spacing:0.2em; text-transform:uppercase;
+    cursor:pointer; margin-top:10px; transition:background 0.3s;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+  }
+  .form-submit:hover:not(:disabled) { background:var(--amber); }
+  .form-submit:disabled { opacity:0.7; cursor:not-allowed; }
+  .form-note { font-size:0.72rem; color:var(--smoke); text-align:center; margin-top:14px; }
+  .form-msg {
+    padding:12px 16px; margin-bottom:16px; font-size:0.85rem; text-align:center;
+    display:none; border-radius:1px;
+  }
+  .form-msg.success { background:rgba(61,138,78,0.15); border:1px solid rgba(61,138,78,0.4); color:#7ecf8f; display:block; }
+  .form-msg.error { background:rgba(176,48,48,0.15); border:1px solid rgba(176,48,48,0.4); color:#e08080; display:block; }
+  .spinner { width:16px; height:16px; border:2px solid rgba(255,255,255,0.3); border-top-color:#fff; border-radius:50%; animation:spin 0.7s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .field-error { font-size:0.7rem; color:#e08080; margin-top:5px; display:none; }
+  .form-input.invalid, .form-select.invalid { border-color:#e08080; }
+
+  /* RIBBON */
+  .ribbon-banner {
+    background:var(--amber); text-align:center; padding:12px 40px;
+    font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--wine); font-weight:600;
+    display:flex; align-items:center; justify-content:center; gap:18px;
+  }
+  .ribbon-banner a { color:var(--wine); font-weight:700; cursor:pointer; }
+
+  /* RESPONSIVE */
+  @media (max-width:900px) {
+    nav { padding:18px 24px; }
+    .nav-links { display:none; }
+    section { padding:70px 28px; }
+    #story { grid-template-columns:1fr; }
+    .story-img-accent, .story-badge { display:none; }
+    .offers-grid { grid-template-columns:1fr; }
+    .reviews-grid { grid-template-columns:1fr; }
+    .footer-grid { grid-template-columns:1fr 1fr; }
+    #hours { grid-template-columns:1fr; }
+    .hours-left, .hours-right { padding:60px 28px; }
+    #private { grid-template-columns:1fr; }
+    .private-content { padding:60px 28px; }
+    .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+    .gallery-item.large { grid-row:span 1; }
+    .hero-content { padding:0 28px 70px; }
+    .cocktail-grid { grid-template-columns:1fr; }
+    .newsletter-form { flex-direction:column; }
+    .newsletter-input, .newsletter-btn { width:100%; border:1px solid rgba(255,255,255,0.3) !important; }
+    .gallery-header { padding:70px 28px 40px; }
+    footer { padding:60px 28px 30px; }
+    .footer-grid { grid-template-columns:1fr; gap:36px; }
+    .form-row { grid-template-columns:1fr; }
+    .modal { padding:36px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  ⚙️  STEP 1 OF 1 — PASTE YOUR APPS SCRIPT URL BELOW        ║
+     ║  Replace the text between the quotes on the line below.    ║
+     ║  It looks like: https://script.google.com/macros/s/.../exec║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<script>
+  const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzUlkW5VGLsfSt4j3n5ldLOoyWTAUx9jX6Hq02wpGLIszqOZFU0I42aWb0mDlm3hHeUTQ/exec";
+  //                   ↑↑↑ DELETE THIS AND PASTE YOUR URL HERE ↑↑↑
+  //  Example: const BACKEND_URL = "https://script.google.com/macros/s/AKfy.../exec";
+  //  DO NOT put the URL anywhere else in the file. Only change THIS line.
+</script>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="ribbon-banner">
+  🎉 Use code <strong>DAKA10</strong> for 10% off your first visit &nbsp;·&nbsp;
+  <a onclick="openModal()">Reserve your table now →</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">DakaDaka</a>
+  <ul class="nav-links">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#hours">Visit Us</a></li>
+    <li><a href="#" class="nav-cta" onclick="openModal(); return false;">Book a Table</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">10 Heddon Street, Mayfair · London</p>
+    <h1 class="hero-title">Daka<em>Daka</em></h1>
+    <p class="hero-sub">Modern food tales of ancient Georgia, told through open fire, clay pots, and 100 natural wines — in the heart of London.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary" onclick="openModal(); return false;">Reserve a Table</a>
+      <a href="#menu" class="btn-outline">Explore Menu</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Open-Fire Georgian Cuisine</span>
+    <span class="ticker-item">100+ Natural Wines</span>
+    <span class="ticker-item">Khinkali · Khachapuri · Kababi</span>
+    <span class="ticker-item">Private Dining Available</span>
+    <span class="ticker-item">10 Heddon Street, Mayfair</span>
+    <span class="ticker-item">Georgian Chacha Bar</span>
+    <span class="ticker-item">Open-Fire Georgian Cuisine</span>
+    <span class="ticker-item">100+ Natural Wines</span>
+    <span class="ticker-item">Khinkali · Khachapuri · Kababi</span>
+    <span class="ticker-item">Private Dining Available</span>
+    <span class="ticker-item">10 Heddon Street, Mayfair</span>
+    <span class="ticker-item">Georgian Chacha Bar</span>
+  </div>
+</div>
+
+<!-- STORY -->
+<section id="story">
+  <div class="story-img-wrap">
+    <img class="story-img-main" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="DakaDaka restaurant interior">
+    <img class="story-img-accent" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=500&q=80" alt="Georgian food">
+    <div class="story-badge"><strong>4.5</strong><span>Google</span></div>
+  </div>
+  <div class="story-text">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">A <em>Big Mood</em><br>on Heddon Street</h2>
+    <p class="story-body">DakaDaka — Georgian for "big mood" — is London's most exciting window into the ancient food culture of Georgia. Conceived by Berkeley Square Hospitality's Giorgi Mindiashvili and Mitz Vora, the restaurant brings the warmth, fire and soul of Tbilisi's dining scene to Mayfair's most storied street.</p>
+    <p class="story-body">Our kitchen centres on an open-fire grill that roars at the heart of the dining room. Native British produce meets Georgian spice and technique in a menu of hand-folded dumplings, clay-pot braises, smoking skewers and pillowy breads. Designed by Katya Samsonadze — the creative force behind Tbilisi's finest restaurants — the space weaves folkloric Georgian textures into contemporary Mayfair elegance.</p>
+    <div class="story-stats">
+      <div><div class="stat-num">100+</div><div class="stat-label">Georgian Natural Wines</div></div>
+      <div><div class="stat-num">2</div><div class="stat-label">Floors of Dining</div></div>
+      <div><div class="stat-num">131</div><div class="stat-label">Google Reviews</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <p class="section-label">The Menu</p>
+  <h2 class="section-title">Ancient Flavours,<br><em>Modern Plates</em></h2>
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="showTab('drinks')">Aperitifs</button>
+    <button class="menu-tab" onclick="showTab('snacks')">Snacks</button>
+    <button class="menu-tab" onclick="showTab('small')">Small Plates</button>
+    <button class="menu-tab" onclick="showTab('khinkali')">Khinkali</button>
+    <button class="menu-tab" onclick="showTab('shampuri')">Shampuri</button>
+    <button class="menu-tab" onclick="showTab('khachapuri')">Khachapuri</button>
+    <button class="menu-tab" onclick="showTab('kharcho')">Kharcho</button>
+    <button class="menu-tab" onclick="showTab('garniri')">Garniri</button>
+  </div>
+
+  <div id="tab-drinks" class="menu-panel active">
+    <div class="cocktail-grid">
+      <div class="cocktail-card"><div class="cocktail-icon">🍸</div><div class="cocktail-name">Grains Vesper Martini</div><div class="cocktail-price">£15.00</div></div>
+      <div class="cocktail-card"><div class="cocktail-icon">🍊</div><div class="cocktail-name">Pomegranate Negroni</div><div class="cocktail-price">£14.00</div></div>
+      <div class="cocktail-card"><div class="cocktail-icon">🥂</div><div class="cocktail-name">Grape 0% Alc Kir Royale</div><div class="cocktail-price">£12.00</div></div>
+    </div>
+    <p style="margin-top:36px;font-size:0.85rem;color:var(--smoke);font-style:italic;">We also carry 100+ Georgian natural wines, Georgian craft beers, and ChaCha (Georgian grape brandy) — ask your server for the wine list.</p>
+  </div>
+
+  <div id="tab-snacks" class="menu-panel">
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="menu-item-name">Nakhvatsa</div><div class="menu-item-desc">Corn & millet crisps · doddington cheese, coriander, walnut sauce</div></div><div class="menu-item-price">£5.50</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Soko</div><div class="menu-item-desc">Crispy oyster mushrooms · tarragon aioli, burnt onion</div></div><div class="menu-item-price">£7.50</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Chvishtari</div><div class="menu-item-desc">Cornbread with cheese · westcombe cheese, maize, mint, green chilli</div></div><div class="menu-item-price">£6.50</div></div>
+    </div>
+  </div>
+
+  <div id="tab-small" class="menu-panel">
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="menu-item-name">Badrijiani</div><div class="menu-item-desc">Grilled baby aubergine · sunflower seed tahini, corno pepper, confit garlic</div></div><div class="menu-item-price">£14.00</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Kindzmari</div><div class="menu-item-desc">Cornish bream crudo · coriander, wild fennel, finger lime</div></div><div class="menu-item-price">£16.00</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Lobio</div><div class="menu-item-desc">Kidney bean hummus · ajika chilli crisp, pumpkin seeds</div></div><div class="menu-item-price">£10.00</div></div>
+    </div>
+  </div>
+
+  <div id="tab-khinkali" class="menu-panel">
+    <p style="font-size:0.85rem;color:var(--smoke);margin-bottom:30px;font-style:italic;">Hand-folded Georgian dumplings. Pick up by the stalk, take a small bite from the base, and sip the broth first. Leave the stalk.</p>
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="menu-item-name">Scottish Girolles</div><div class="menu-item-desc">Shitake, hedgehog mushrooms · add Wiltshire black winter truffle +£6</div></div><div class="menu-item-price">£14.00</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Iberico Pork Pluma</div><div class="menu-item-desc">Aged beef, summer savory, tarragon</div></div><div class="menu-item-price">£14.00</div></div>
+    </div>
+  </div>
+
+  <div id="tab-shampuri" class="menu-panel">
+    <p style="font-size:0.85rem;color:var(--smoke);margin-bottom:30px;font-style:italic;">Open-fire skewers — the heart of Georgian feasting.</p>
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="menu-item-name">Soko</div><div class="menu-item-desc">Wild mushrooms · king oyster, morel, maitake, coriander seed, sour cream, chives</div></div><div class="menu-item-price">£12.00</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Mtsvadi</div><div class="menu-item-desc">Black spot pork · pickled walnuts, roasted onion</div></div><div class="menu-item-price">£14.00</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Kababi</div><div class="menu-item-desc">Native lamb kebab · roscoff onions, parsley, satsebeli, sumac</div></div><div class="menu-item-price">£16.00</div></div>
+    </div>
+  </div>
+
+  <div id="tab-khachapuri" class="menu-panel">
+    <p style="font-size:0.85rem;color:var(--smoke);margin-bottom:30px;font-style:italic;">Georgia's legendary stuffed bread, baked to order.</p>
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="menu-item-name">Imeruli</div><div class="menu-item-desc">Ogleshield cheese · feta, westcombe ricotta</div></div><div class="menu-item-price">£12.00</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Kubdari</div><div class="menu-item-desc">Iberico pork · svaneti salt</div></div><div class="menu-item-price">£14.00</div></div>
+    </div>
+  </div>
+
+  <div id="tab-kharcho" class="menu-panel">
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="menu-item-name">Shkmeruli</div><div class="menu-item-desc">Garlic roast chicken · milk, confit garlic, chives</div></div><div class="menu-item-price">£22.00</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Shilaplav!</div><div class="menu-item-desc">Octopus rice · bisque, wild fennel, marigold</div></div><div class="menu-item-price">£29.00</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Karcho</div><div class="menu-item-desc">Beef short rib stew · walnut, coriander, khmeli suneli, ghomi</div></div><div class="menu-item-price">£32.00</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Lobio</div><div class="menu-item-desc">Bean stew · roscoff onion, walnut oil, coriander</div></div><div class="menu-item-price">£18.00</div></div>
+    </div>
+  </div>
+
+  <div id="tab-garniri" class="menu-panel">
+    <div class="menu-grid">
+      <div class="menu-item"><div><div class="menu-item-name">Kurdznis Salati</div><div class="menu-item-desc">Grape salad · rose radicchio, castelfranco, St. Tola, honeycomb</div></div><div class="menu-item-price">£14.00</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Pomidvris Salati</div><div class="menu-item-desc">Winter tomato salad · iberiko black tomato, tropea onion, hazelnut</div></div><div class="menu-item-price">£13.00</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Tapis Kartopili</div><div class="menu-item-desc">Crispy potato & onion · pink fir potatoes, roscoff onions, confit garlic</div></div><div class="menu-item-price">£8.00</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">House Pickles</div><div class="menu-item-desc">Seasonal Georgian-style pickled vegetables</div></div><div class="menu-item-price">£5.00</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Lavash</div><div class="menu-item-desc">Georgian flatbread, freshly baked</div></div><div class="menu-item-price">£5.00</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section id="offers">
+  <p class="section-label">Offers & Promotions</p>
+  <h2 class="section-title" style="margin-bottom:60px;">The <em>Best Reasons</em><br>to Visit</h2>
+  <div class="offers-grid">
+    <div class="offer-card">
+      <div class="offer-badge">New Guest Offer</div>
+      <div class="offer-title">10% Off Your First Visit</div>
+      <div class="offer-desc">Discover DakaDaka for the first time? We'll take 10% off your total food bill to welcome you to our table. Valid for dine-in, any day.</div>
+      <div class="offer-promo"><div class="promo-code" data-tip="Copied!" onclick="copyCode(this,'DAKA10')">DAKA10</div><div class="promo-label">Tap to copy promo code</div></div>
+      <div class="offer-validity">Valid for new guests · Dine-in only · Not combinable with other offers</div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-badge">Lunch Special</div>
+      <div class="offer-title">Weekday Lunch Set Menu — £28</div>
+      <div class="offer-desc">Tuesday to Thursday, enjoy 3 courses from a curated selection of our kitchen's favourites. A perfect Mayfair lunch break with Georgian wine available by the glass from £9.</div>
+      <div class="offer-promo"><div class="promo-code" data-tip="Copied!" onclick="copyCode(this,'LUNCH28')">LUNCH28</div><div class="promo-label">Tap to copy promo code</div></div>
+      <div class="offer-validity">Tue–Thu · 12pm–3pm only · Subject to availability</div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-badge">Group Dining</div>
+      <div class="offer-title">15% Off for Groups of 6+</div>
+      <div class="offer-desc">Celebrate with your people. Book for 6 or more and enjoy 15% off the entire food bill. Perfect for birthdays, corporate dinners, or a proper Georgian feast with friends.</div>
+      <div class="offer-promo"><div class="promo-code" data-tip="Copied!" onclick="copyCode(this,'GROUP15')">GROUP15</div><div class="promo-label">Tap to copy promo code</div></div>
+      <div class="offer-validity">Min. 6 guests · Advance booking required · Dine-in only</div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-badge">Sunday Special</div>
+      <div class="offer-title">Sunday Georgian Feast</div>
+      <div class="offer-desc">Sundays are for feasting. Order any two large plates and receive a complimentary Lavash bread and House Pickles on us. Because no Georgian table is complete without bread.</div>
+      <div class="offer-promo"><div class="promo-code" data-tip="Copied!" onclick="copyCode(this,'SUNDAY')">SUNDAY</div><div class="promo-label">Tap to copy promo code</div></div>
+      <div class="offer-validity">Sundays 12pm–4pm · Dine-in · While stocks last</div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-badge">Wine Night</div>
+      <div class="offer-title">Georgian Wine Tasting Evenings</div>
+      <div class="offer-desc">Join us on the last Wednesday of each month for a guided tasting of 6 Georgian natural wines paired with selected bites. £45 per person, bookable in advance.</div>
+      <div class="offer-promo"><div class="promo-code" data-tip="Copied!" onclick="copyCode(this,'WINETASTE')">WINETASTE</div><div class="promo-label">Tap to copy promo code</div></div>
+      <div class="offer-validity">Last Wednesday of each month · £45 pp · Pre-booking essential</div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-badge">Birthday Treat</div>
+      <div class="offer-title">A Glass of ChaCha On Us</div>
+      <div class="offer-desc">Celebrate your birthday at DakaDaka and receive a complimentary round of Georgian ChaCha (grape brandy) shots for your table. Because every birthday deserves a proper Georgian toast.</div>
+      <div class="offer-promo"><div class="promo-code" data-tip="Copied!" onclick="copyCode(this,'BIRTHDAY')">BIRTHDAY</div><div class="promo-label">Tap to copy promo code</div></div>
+      <div class="offer-validity">Show ID on the day · Dine-in · Cannot be combined with other offers</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div id="gallery">
+  <div class="gallery-header">
+    <p class="section-label">Gallery</p>
+    <h2 class="section-title">Life at <em>DakaDaka</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item large">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900&q=80" alt="Restaurant atmosphere">
+      <div class="overlay"><span>The Dining Room</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&q=80" alt="Georgian food">
+      <div class="overlay"><span>Khinkali Dumplings</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Georgian bread">
+      <div class="overlay"><span>Freshly Baked Lavash</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Skewers on fire">
+      <div class="overlay"><span>Open-Fire Shampuri</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&q=80" alt="Wine selection">
+      <div class="overlay"><span>100+ Georgian Wines</span></div>
+    </div>
+  </div>
+  <div class="gallery-insta">
+    Follow us on Instagram <a href="https://www.instagram.com/dakadaka.london/" target="_blank">@dakadaka.london</a> for the latest from the kitchen
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <p class="section-label" style="justify-content:center;">What People Say</p>
+  <div class="reviews-stars">★★★★½</div>
+  <div class="reviews-rating">4.5</div>
+  <div class="reviews-count">Based on 131 Google Reviews</div>
+  <div class="reviews-grid">
+    <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-quote">"Great restaurant with delicious food, lovely ambience and really friendly staff. The khinkali are not to be missed."</div><div class="review-author">Google Review</div><div class="review-date">2025</div></div>
+    <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-quote">"Very good food, great atmosphere and excellent service. The octopus rice and lamb kebabs were absolutely outstanding."</div><div class="review-author">Google Review</div><div class="review-date">2025</div></div>
+    <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-quote">"DakaDaka only knows one way to host — all-out feasting. We sat down at 7pm and were still there at 10:30pm doing chacha shots with the staff."</div><div class="review-author">The Infatuation</div><div class="review-date">February 2026</div></div>
+    <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-quote">"The shilaplavi was the standout — plov-style octopus rice with bisque and wild fennel. A dish I didn't expect to love as much as I did."</div><div class="review-author">The Nudge</div><div class="review-date">February 2026</div></div>
+    <div class="review-card"><div class="review-stars">★★★★½</div><div class="review-quote">"Traditional food, served smartly. Absolutely heaving on a Tuesday night — a virtually full house soaking up the music and the open fire kitchen."</div><div class="review-author">Time Out London</div><div class="review-date">February 2026</div></div>
+    <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-quote">"Over 100 Georgian wines to choose from — genuinely pleasurable, not just academically interesting. The amber wine is exceptional. Come hungry, stay late."</div><div class="review-author">Hot Dinners</div><div class="review-date">February 2026</div></div>
+  </div>
+</section>
+
+<!-- HOURS & CONTACT -->
+<div id="hours">
+  <div class="hours-left">
+    <h2 class="hours-title">Opening Hours</h2>
+    <table class="hours-table">
+      <tr class="closed"><td>Monday</td><td>Closed</td></tr>
+      <tr><td>Tuesday</td><td>12pm – 10pm</td></tr>
+      <tr><td>Wednesday</td><td>12pm – 10pm</td></tr>
+      <tr><td>Thursday</td><td>12pm – 10pm</td></tr>
+      <tr><td>Friday</td><td>12pm – 10:30pm</td></tr>
+      <tr><td>Saturday</td><td>12pm – 10:30pm</td></tr>
+      <tr><td>Sunday</td><td>12pm – 4pm</td></tr>
+    </table>
+    <p style="margin-top:28px;font-size:0.78rem;color:rgba(255,255,255,0.55);">Kitchen hours differ slightly. Please call to confirm on Bank Holidays.</p>
+    <div style="margin-top:40px;"><a href="#" onclick="openModal(); return false;" class="btn-primary" style="display:inline-block;">Book Your Table</a></div>
+  </div>
+  <div class="hours-right">
+    <p class="section-label">Find Us</p>
+    <h2 class="section-title" style="font-size:2.8rem;margin-bottom:44px;">Come <em>Visit</em></h2>
+    <div class="contact-item">
+      <span class="contact-icon">📍</span>
+      <div><div class="contact-label">Address</div><div class="contact-value">10 Heddon Street<br>London W1B 4BX<br>United Kingdom</div></div>
+    </div>
+    <div class="contact-item">
+      <span class="contact-icon">📞</span>
+      <div><div class="contact-label">Phone</div><div class="contact-value"><a href="tel:+442046306435">+44 20 4630 6435</a></div></div>
+    </div>
+    <div class="contact-item">
+      <span class="contact-icon">📧</span>
+      <div><div class="contact-label">Reservations</div><div class="contact-value"><a href="https://www.opentable.co.uk/restaurant/profile/444405?ref=4208" target="_blank">Book via OpenTable →</a></div></div>
+    </div>
+    <div class="contact-item">
+      <span class="contact-icon">🚇</span>
+      <div><div class="contact-label">Nearest Tube</div><div class="contact-value">Piccadilly Circus · Oxford Circus<br>(5 min walk)</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRIVATE DINING -->
+<div id="private">
+  <img class="private-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" alt="Private dining room">
+  <div class="private-content">
+    <p class="section-label">Private Events</p>
+    <h2 class="section-title">Your Own<br><em>Georgian Feast</em></h2>
+    <p class="private-body">Host your next celebration in our private dining room or event space — a warm, intimate setting perfect for birthdays, corporate lunches, wine tastings, and special occasions. We'll craft a bespoke menu and wine pairing just for your group.</p>
+    <ul class="features">
+      <li>Private room for 10–30 guests</li>
+      <li>Dedicated event space for larger gatherings</li>
+      <li>Bespoke menus crafted to your occasion</li>
+      <li>100+ Georgian wine list with sommelier guidance</li>
+      <li>ChaCha & cocktail welcome drinks</li>
+      <li>Full AV & presentation facilities</li>
+    </ul>
+    <a href="mailto:events@dakadaka.london" class="btn-primary">Enquire About Private Dining</a>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <p class="newsletter-title">Stay in the Loop</p>
+  <p class="newsletter-sub">Be first to hear about new menu launches, wine evenings, and exclusive member offers.</p>
+  <div class="newsletter-form">
+    <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="Your email address">
+    <button class="newsletter-btn" id="newsletterBtn" onclick="subscribeEmail(this)">Subscribe</button>
+  </div>
+  <p class="newsletter-msg" id="newsletterMsg"></p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">DakaDaka</div>
+      <p class="footer-tagline">A restaurant inspired by modern food tales of ancient Georgia. Open fire. Georgian wine. Big mood.</p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/dakadaka.london/" target="_blank" class="social-link">IG</a>
+        <a href="https://www.google.com/search?q=dakadaka" target="_blank" class="social-link">G</a>
+        <a href="https://www.opentable.co.uk/restaurant/profile/444405" target="_blank" class="social-link">OT</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Explore</div>
+      <ul class="footer-links">
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#menu">Full Menu</a></li>
+        <li><a href="#offers">Offers & Promos</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Visit Us</div>
+      <ul class="footer-links">
+        <li><a href="#hours">Opening Hours</a></li>
+        <li><a href="#private">Private Dining</a></li>
+        <li><a href="https://www.opentable.co.uk/restaurant/profile/444405?ref=4208" target="_blank">Make a Reservation</a></li>
+        <li><a href="https://tr.ee/EHJV6j4bX2" target="_blank">Full Menu PDF</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:+442046306435">+44 20 4630 6435</a></li>
+        <li><a>10 Heddon Street</a></li>
+        <li><a>London W1B 4BX</a></li>
+        <li><a href="https://www.instagram.com/dakadaka.london/" target="_blank">@dakadaka.london</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 DakaDaka · Berkeley Square Hospitality · All rights reserved</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Allergen Info</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="bookingModal" onclick="closeModalOutside(event)">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">Reserve Your Table</div>
+    <p class="modal-sub">We'll confirm your booking within 24 hours. For same-day bookings, please call us directly.</p>
+
+    <!-- Status message -->
+    <div class="form-msg" id="formMsg"></div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">First Name *</label>
+        <input type="text" class="form-input" id="firstName" placeholder="Giorgi">
+        <div class="field-error" id="err-firstName">Please enter your first name</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Name *</label>
+        <input type="text" class="form-input" id="lastName" placeholder="M.">
+        <div class="field-error" id="err-lastName">Please enter your last name</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address *</label>
+      <input type="email" class="form-input" id="email" placeholder="you@email.com">
+      <div class="field-error" id="err-email">Please enter a valid email</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Phone Number</label>
+      <input type="tel" class="form-input" id="phone" placeholder="+44 7700 000000">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Date *</label>
+        <input type="date" class="form-input" id="bookDate">
+        <div class="field-error" id="err-bookDate">Please select a date</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Time *</label>
+        <select class="form-select" id="bookTime">
+          <option value="">Select time</option>
+          <option>12:00pm</option><option>12:30pm</option>
+          <option>1:00pm</option><option>1:30pm</option>
+          <option>2:00pm</option><option>5:30pm</option>
+          <option>6:00pm</option><option>6:30pm</option>
+          <option>7:00pm</option><option>7:30pm</option>
+          <option>8:00pm</option><option>8:30pm</option><option>9:00pm</option>
+        </select>
+        <div class="field-error" id="err-bookTime">Please select a time</div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Party Size *</label>
+        <select class="form-select" id="partySize">
+          <option value="">Select</option>
+          <option>1 guest</option><option>2 guests</option>
+          <option>3 guests</option><option>4 guests</option>
+          <option>5 guests</option><option>6 guests</option><option>7+ guests</option>
+        </select>
+        <div class="field-error" id="err-partySize">Please select party size</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Occasion</label>
+        <select class="form-select" id="occasion">
+          <option>No special occasion</option>
+          <option>Birthday</option><option>Anniversary</option>
+          <option>Business dinner</option><option>Celebration</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Special Requests</label>
+      <input type="text" class="form-input" id="specialRequests" placeholder="Allergies, dietary requirements, seating preferences…">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Promo Code (optional)</label>
+      <input type="text" class="form-input" id="promoCode" placeholder="e.g. DAKA10" style="text-transform:uppercase;">
+    </div>
+    <button class="form-submit" id="submitBtn" onclick="submitBooking()">
+      Confirm Reservation
+    </button>
+    <p class="form-note">Or book instantly via <a href="https://www.opentable.co.uk/restaurant/profile/444405?ref=4208" target="_blank" style="color:var(--gold)">OpenTable</a> · For enquiries call <a href="tel:+442046306435" style="color:var(--gold)">+44 20 4630 6435</a></p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT — All logic
+     ═══════════════════════════════════════════ -->
+<script>
+// ── NAV SCROLL ──
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── MENU TABS ──
+function showTab(tab) {
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ── MODAL ──
+function openModal() {
+  document.getElementById('bookingModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  clearFormState();
+}
+function closeModal() {
+  document.getElementById('bookingModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('bookingModal')) closeModal();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── PROMO COPY ──
+function copyCode(el, code) {
+  navigator.clipboard.writeText(code).catch(() => {});
+  el.dataset.tip = '✓ Copied!';
+  el.classList.add('copied');
+  setTimeout(() => { el.classList.remove('copied'); el.dataset.tip = 'Copied!'; }, 2000);
+}
+
+// ── FORM VALIDATION ──
+function validateField(id, check) {
+  const el = document.getElementById(id);
+  const errEl = document.getElementById('err-' + id);
+  const valid = check(el.value.trim());
+  el.classList.toggle('invalid', !valid);
+  if (errEl) errEl.style.display = valid ? 'none' : 'block';
+  return valid;
+}
+
+function clearFormState() {
+  document.querySelectorAll('.form-input, .form-select').forEach(el => el.classList.remove('invalid'));
+  document.querySelectorAll('.field-error').forEach(el => el.style.display = 'none');
+  const msg = document.getElementById('formMsg');
+  msg.className = 'form-msg';
+  msg.textContent = '';
+}
+
+function showFormMsg(type, text) {
+  const msg = document.getElementById('formMsg');
+  msg.className = 'form-msg ' + type;
+  msg.textContent = text;
+  msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ── RESERVATION SUBMIT ──
+async function submitBooking() {
+  clearFormState();
+
+  // Validate required fields
+  const v1 = validateField('firstName', v => v.length > 0);
+  const v2 = validateField('lastName', v => v.length > 0);
+  const v3 = validateField('email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+  const v4 = validateField('bookDate', v => v.length > 0);
+  const v5 = validateField('bookTime', v => v.length > 0);
+  const v6 = validateField('partySize', v => v.length > 0);
+
+  if (!v1 || !v2 || !v3 || !v4 || !v5 || !v6) {
+    showFormMsg('error', 'Please fill in all required fields.');
+    return;
+  }
+
+  const payload = {
+    type: 'reservation',
+    firstName: document.getElementById('firstName').value.trim(),
+    lastName: document.getElementById('lastName').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    date: document.getElementById('bookDate').value,
+    time: document.getElementById('bookTime').value,
+    partySize: document.getElementById('partySize').value,
+    occasion: document.getElementById('occasion').value,
+    specialRequests: document.getElementById('specialRequests').value.trim(),
+    promoCode: document.getElementById('promoCode').value.trim().toUpperCase()
+  };
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spinner"></div> Sending…';
+
+  // If no backend URL set yet, show a setup reminder
+  if (!BACKEND_URL || BACKEND_URL === 'YOUR_APPS_SCRIPT_URL_HERE') {
+    await new Promise(r => setTimeout(r, 800));
+    btn.disabled = false;
+    btn.innerHTML = 'Confirm Reservation';
+    showFormMsg('error', '⚙️ Backend not connected yet. Please follow the setup guide to link Google Sheets.');
+    return;
+  }
+
+  try {
+    // NOTE: Content-Type must be 'text/plain' to avoid CORS preflight errors with Google Apps Script
+    await fetch(BACKEND_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(payload)
+    });
+    // Google Apps Script doesn't return readable CORS response, so we assume success if fetch didn't throw
+    showFormMsg('success', '✓ Reservation received! Check your email — we\'ll confirm within 24 hours.');
+    btn.innerHTML = '✓ Confirmed!';
+    btn.style.background = 'var(--success)';
+    setTimeout(() => {
+      closeModal();
+      btn.innerHTML = 'Confirm Reservation';
+      btn.style.background = '';
+      btn.disabled = false;
+      ['firstName','lastName','email','phone','bookDate','specialRequests','promoCode'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+    }, 3000);
+  } catch (err) {
+    btn.disabled = false;
+    btn.innerHTML = 'Confirm Reservation';
+    showFormMsg('error', 'Could not send. Please call us on +44 20 4630 6435 or try again.');
+    console.error('Booking error:', err);
+  }
+}
+
+// ── NEWSLETTER SUBSCRIBE ──
+async function subscribeEmail(btn) {
+  const emailInput = document.getElementById('newsletterEmail');
+  const msgEl = document.getElementById('newsletterMsg');
+  const email = emailInput.value.trim();
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    msgEl.textContent = 'Please enter a valid email address.';
+    msgEl.style.color = 'rgba(255,255,255,0.9)';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '…';
+
+  if (!BACKEND_URL || BACKEND_URL === 'https://script.google.com/macros/s/AKfycbxJYXtvCxndzsIjewGJJP-7jVZM1g7rLUhQBRoP8n2fYBQrU7q4705k1Ij10qMrbQkjqQ/exec') {
+    await new Promise(r => setTimeout(r, 500));
+    btn.disabled = false;
+    btn.textContent = 'Subscribe';
+    msgEl.textContent = '⚙️ Backend not connected yet — see setup guide.';
+    return;
+  }
+
+  try {
+    // NOTE: Content-Type must be 'text/plain' to avoid CORS preflight errors with Google Apps Script
+    await fetch(BACKEND_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ type: 'newsletter', email, source: 'Website Footer' })
+    });
+    btn.textContent = '✓ Subscribed!';
+    emailInput.value = '';
+    msgEl.textContent = 'Welcome to the DakaDaka table. 🍷';
+    msgEl.style.color = 'rgba(255,255,255,0.9)';
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = 'Subscribe';
+    msgEl.textContent = 'Something went wrong. Please try again.';
+  }
+}
+</script>
+</body>
+</html>
